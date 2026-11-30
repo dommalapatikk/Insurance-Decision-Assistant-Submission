@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insurance-decision-assistant"
+version = "0.1.0"
+description = "Swiss health-insurance evidence and decision assistant assignment"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=0.2,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "httpx>=0.27,<1",
+    "beautifulsoup4>=4.12,<5",
+    "python-dotenv>=1,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["week-2/src", "week-3/src"]
+include = ["insurance_evidence*", "insurance_agent*"]
+
+[tool.setuptools.package-data]
+insurance_evidence = ["week2_ui.html"]
+
+[tool.vercel]
+entrypoint = "index:app"

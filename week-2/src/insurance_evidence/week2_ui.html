@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Insurance Evidence Explorer</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; }
+      textarea { width: 100%; min-height: 100px; padding: 12px; }
+      button { margin-top: 12px; padding: 10px 16px; }
+      article { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-top: 16px; }
+      .abstain { color: #9a3412; }
+    </style>
+  </head>
+  <body>
+    <h1>Insurance Evidence Explorer</h1>
+    <p>Ask about Swiss compulsory basic-health-insurance guidance. Answers cite retrieved official sources or abstain.</p>
+    <textarea id="question" placeholder="What is a deductible?"></textarea>
+    <br /><button id="ask">Ask</button>
+    <article id="answer" hidden></article>
+    <script>
+      const button = document.querySelector("#ask");
+      button.addEventListener("click", async () => {
+        const question = document.querySelector("#question").value.trim();
+        if (!question) return;
+        button.disabled = true;
+        const response = await fetch("/v1/questions", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({question})
+        });
+        const payload = await response.json();
+        const answer = document.querySelector("#answer");
+        answer.hidden = false;
+        answer.className = payload.status === "abstained" ? "abstain" : "";
+        const evidence = (payload.evidence || []).map((item) =>
+          `<p><a href="${item.source.url}" target="_blank" rel="noreferrer">${item.source.publisher}: ${item.source.title}</a><br/>${item.text}</p>`
+        ).join("");
+        answer.innerHTML = `<h2>${payload.status === "answered" ? "Answer" : "Could not find sufficient evidence"}</h2>` +
+          `<p>${payload.answer || payload.reason || "No grounded answer available."}</p>` + evidence;
+        button.disabled = false;
+      });
+    </script>
+  </body>
+</html>
