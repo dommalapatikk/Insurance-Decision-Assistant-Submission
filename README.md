@@ -36,16 +36,19 @@ week-specific files remain as editable working drafts.
 - Week 2 includes a local RAG demo, authored source summaries, OpenAI
   embeddings/generation adapters, SQLite for local vector storage, and a
   Pinecone adapter for hosted vector storage.
+- The hosted Week 2 index was populated with 11 chunks using OpenAI embeddings;
+  live question answering from the deployed app is not yet verified.
 - The provider-free Week 2 smoke report measures 11/11 HitRate@5 on its 11
   answerable questions. This small-corpus result is not a quality claim; the
   OpenAI-backed evaluation and human answer/citation review remain pending.
-- `make check` passes 45 Week 2 tests and 24 Week 3 tests.
-- OpenAI/Pinecone adapters have not been verified against live credentials;
-  no Pinecone index has been populated by this code yet.
+- `make check` passes 46 Week 2 tests and 24 Week 3 tests.
+- The Vercel demo requires an app-level access code for paid question requests.
+  This does not make the URL private or impose a hard billing cap.
 - No insurer satisfaction score is approved for display. A score may be added
   only after its source, method, coverage, date, and reuse terms are validated.
-- The Week 3 end-to-end evaluation, browser UI, and separate deployment remain
-  outstanding. Existing Compare Insurance production remains unchanged.
+- The Week 2 Vercel deployment and the Week 3 end-to-end evaluation, browser
+  UI, and separate deployment remain outstanding. Existing Compare Insurance
+  production remains unchanged.
 
 ## Product and safety boundaries
 

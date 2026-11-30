@@ -42,6 +42,13 @@ Settings:
 | `PINECONE_API_KEY` | Your secret Pinecone API key |
 | `PINECONE_INDEX_HOST` | Host URL shown for the Pinecone index |
 | `PINECONE_NAMESPACE` | `week2-text-embedding-3-small` |
+| `DEMO_ACCESS_CODE` | A random secret with at least 32 characters |
+
+The deployed question endpoint requires the demo access code in the
+`X-Demo-Access-Code` request header. The browser UI prompts for it and does not
+save it. This app-level gate protects OpenAI-backed requests but does not make
+the deployment URL private or impose a hard billing cap; share the code only
+with intended demo users.
 
 Create a Pinecone dense index configured for **1536 dimensions** and **cosine**
 similarity. Add the same OpenAI and Pinecone settings to local `.env` only if

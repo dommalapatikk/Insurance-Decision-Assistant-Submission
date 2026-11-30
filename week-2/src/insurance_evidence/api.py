@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import hmac
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -31,6 +32,14 @@ class Week2Question(BaseModel):
 
 
 def create_app() -> FastAPI:
+    demo_access_code = os.getenv("DEMO_ACCESS_CODE")
+    if os.getenv("VERCEL") == "1" and (
+        demo_access_code is None or len(demo_access_code) < 32
+    ):
+        raise RuntimeError(
+            "Vercel requires a DEMO_ACCESS_CODE of at least 32 characters"
+        )
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         answer_use_case, provider, resources = _create_answer_use_case()
@@ -64,7 +73,21 @@ def create_app() -> FastAPI:
         return "<html><body><h1>Insurance Evidence Explorer</h1></body></html>"
 
     @app.post("/v1/questions")
-    def answer(payload: Week2Question) -> dict[str, Any]:
+    def answer(
+        payload: Week2Question,
+        access_code: str | None = Header(
+            default=None,
+            alias="X-Demo-Access-Code",
+        ),
+    ) -> dict[str, Any]:
+        if demo_access_code is not None and (
+            access_code is None
+            or not hmac.compare_digest(access_code, demo_access_code)
+        ):
+            raise HTTPException(
+                status_code=401,
+                detail="A valid demo access code is required",
+            )
         try:
             result = app.state.answer_use_case.execute(payload.question)
         except ValueError as exc:

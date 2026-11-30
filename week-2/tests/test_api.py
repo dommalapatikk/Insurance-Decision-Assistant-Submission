@@ -144,7 +144,11 @@ class Week2ApiTests(unittest.TestCase):
     def test_vercel_refuses_to_fall_back_to_local_backend(self) -> None:
         with patch.dict(
             os.environ,
-            {"VERCEL": "1", "WEEK2_VECTOR_BACKEND": "local"},
+            {
+                "VERCEL": "1",
+                "WEEK2_VECTOR_BACKEND": "local",
+                "DEMO_ACCESS_CODE": "test-demo-access-code-long-enough-32",
+            },
             clear=False,
         ):
             with self.assertRaisesRegex(
@@ -153,6 +157,14 @@ class Week2ApiTests(unittest.TestCase):
             ):
                 with TestClient(create_app()):
                     pass
+
+    def test_vercel_requires_a_long_demo_access_code(self) -> None:
+        with patch.dict(os.environ, {"VERCEL": "1"}, clear=True):
+            with self.assertRaisesRegex(
+                RuntimeError,
+                "DEMO_ACCESS_CODE of at least 32 characters",
+            ):
+                create_app()
 
     def test_vercel_config_selects_openai_and_pinecone(self) -> None:
         source = SourceMetadata(
@@ -184,6 +196,7 @@ class Week2ApiTests(unittest.TestCase):
                     "OPENAI_API_KEY": "test-openai-key",
                     "PINECONE_API_KEY": "test-pinecone-key",
                     "PINECONE_INDEX_HOST": "test-index.pinecone.io",
+                    "DEMO_ACCESS_CODE": "test-demo-access-code-long-enough-32",
                 },
                 clear=False,
             ),
@@ -208,6 +221,20 @@ class Week2ApiTests(unittest.TestCase):
             response = client.post(
                 "/v1/questions",
                 json={"question": "What is a deductible?"},
+            )
+            self.assertEqual(response.status_code, 401)
+            wrong_code_response = client.post(
+                "/v1/questions",
+                json={"question": "What is a deductible?"},
+                headers={"X-Demo-Access-Code": "incorrect"},
+            )
+            self.assertEqual(wrong_code_response.status_code, 401)
+            response = client.post(
+                "/v1/questions",
+                json={"question": "What is a deductible?"},
+                headers={
+                    "X-Demo-Access-Code": "test-demo-access-code-long-enough-32"
+                },
             )
 
         self.assertEqual(response.status_code, 200)

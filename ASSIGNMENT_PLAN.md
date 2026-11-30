@@ -6,7 +6,7 @@ This document combines the Week 2 and Week 3 PRDs and solution designs. Week 2 i
 
 ## Current implementation status
 
-The Week 2 core has 45 passing tests and includes an 11-summary official-source corpus, local BM25 retrieval, OpenAI adapters, SQLite local vector storage, Pinecone REST integration, and a FastAPI demo. Its provider-free smoke report records 11/11 HitRate@5 across 11 answerable questions; this small-corpus result is not a quality claim. No live OpenAI/Pinecone call or Pinecone index population has been verified. Week 3 has 24 passing tests covering its application workflow, LangGraph routing, API, and comparison adapter contracts. Live end-to-end integration, Week 2 retrieval in the Week 3 graph, the ten-scenario evaluation, browser UI, and deployment remain pending.
+The Week 2 core has 46 passing tests and includes an 11-summary official-source corpus, local BM25 retrieval, OpenAI adapters, SQLite local vector storage, Pinecone REST integration, and a FastAPI demo. Its provider-free smoke report records 11/11 HitRate@5 across 11 answerable questions; this small-corpus result is not a quality claim. The live indexer embedded and uploaded 11 chunks to Pinecone; hosted question answering and the Vercel deployment remain pending. Week 3 has 24 passing tests covering its application workflow, LangGraph routing, API, and comparison adapter contracts. Live end-to-end integration, Week 2 retrieval in the Week 3 graph, the ten-scenario evaluation, browser UI, and deployment remain pending.
 
 ---
 
