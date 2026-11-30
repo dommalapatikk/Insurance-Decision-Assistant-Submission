@@ -37,7 +37,12 @@ week-specific files remain as editable working drafts.
   embeddings/generation adapters, SQLite for local vector storage, and a
   Pinecone adapter for hosted vector storage.
 - The hosted Week 2 index was populated with 11 chunks using OpenAI embeddings;
-  live question answering from the deployed app is not yet verified.
+  the deployed app returned a cited answer in one live smoke question.
+- Week 2 demo: https://insurance-evidence-explorer.vercel.app. Its question API
+  requires the app-level demo code; this does not make the URL private or impose
+  a hard billing cap.
+- The Vercel production deployment was uploaded from the public repository with
+  the CLI; GitHub auto-deploy is not connected yet.
 - The provider-free Week 2 smoke report measures 11/11 HitRate@5 on its 11
   answerable questions. This small-corpus result is not a quality claim; the
   OpenAI-backed evaluation and human answer/citation review remain pending.
@@ -46,9 +51,8 @@ week-specific files remain as editable working drafts.
   This does not make the URL private or impose a hard billing cap.
 - No insurer satisfaction score is approved for display. A score may be added
   only after its source, method, coverage, date, and reuse terms are validated.
-- The Week 2 Vercel deployment and the Week 3 end-to-end evaluation, browser
-  UI, and separate deployment remain outstanding. Existing Compare Insurance
-  production remains unchanged.
+- Week 3 end-to-end evaluation, browser UI, and separate deployment remain
+  outstanding. Existing Compare Insurance production remains unchanged.
 
 ## Product and safety boundaries
 

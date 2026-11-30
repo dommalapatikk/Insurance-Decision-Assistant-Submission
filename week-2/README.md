@@ -33,6 +33,11 @@ into a **new Vercel project** so the existing Compare Insurance deployment is
 not changed. Set these environment variables in the new Vercel project's
 Settings:
 
+The current production demo is
+https://insurance-evidence-explorer.vercel.app.
+It was deployed from the public repository with the Vercel CLI. GitHub
+auto-deploy is not connected yet.
+
 | Variable | Value |
 |---|---|
 | `WEEK2_VECTOR_BACKEND` | `pinecone` |
@@ -107,8 +112,9 @@ human review of answer/citation support are still required. Do not present this
 baseline as submission-ready.
 
 The RAG workflow sends only the question and retrieved evidence to OpenAI;
-comparison profile data is not included. Live OpenAI and Pinecone calls have
-not yet been verified.
+comparison profile data is not included. Live OpenAI embeddings, one generated
+answer, and Pinecone retrieval have been verified. The full OpenAI-backed
+evaluation and human answer/citation review remain pending.
 
 From the repository root:
 

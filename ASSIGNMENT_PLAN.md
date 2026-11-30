@@ -6,7 +6,7 @@ This document combines the Week 2 and Week 3 PRDs and solution designs. Week 2 i
 
 ## Current implementation status
 
-The Week 2 core has 46 passing tests and includes an 11-summary official-source corpus, local BM25 retrieval, OpenAI adapters, SQLite local vector storage, Pinecone REST integration, and a FastAPI demo. Its provider-free smoke report records 11/11 HitRate@5 across 11 answerable questions; this small-corpus result is not a quality claim. The live indexer embedded and uploaded 11 chunks to Pinecone; hosted question answering and the Vercel deployment remain pending. Week 3 has 24 passing tests covering its application workflow, LangGraph routing, API, and comparison adapter contracts. Live end-to-end integration, Week 2 retrieval in the Week 3 graph, the ten-scenario evaluation, browser UI, and deployment remain pending.
+The Week 2 core has 46 passing tests and includes an 11-summary official-source corpus, local BM25 retrieval, OpenAI adapters, SQLite local vector storage, Pinecone REST integration, and a FastAPI demo. Its provider-free smoke report records 11/11 HitRate@5 across 11 answerable questions; this small-corpus result is not a quality claim. The live indexer embedded and uploaded 11 chunks to Pinecone, and one authenticated question returned a cited answer from the deployed demo at https://insurance-evidence-explorer.vercel.app. The full OpenAI-backed evaluation and human answer/citation review remain pending. Week 3 has 24 passing tests covering its application workflow, LangGraph routing, API, and comparison adapter contracts. Live end-to-end integration, Week 2 retrieval in the Week 3 graph, the ten-scenario evaluation, browser UI, and deployment remain pending.
 
 ---
 
@@ -537,8 +537,8 @@ adapters → implement ports; API/UI → invoke application use cases.
 
 | Need | Proposed tool | Status / gate |
 |---|---|---|
-| Vector index | Pinecone | Selected; adapter is implemented. Index host, namespace population, and live connection remain unverified |
-| Embeddings + generation | OpenAI | Selected; adapters are implemented. No live request has been run |
+| Vector index | Pinecone | Selected; `insurance-evidence-week2` has 11 vectors; one deployed retrieval was verified |
+| Embeddings + generation | OpenAI | Selected; corpus embedding and one deployed answer were verified; full evaluation remains pending |
 | Retrieval/reranking | Local BM25 and lexical reranker; Pinecone for hosted retrieval | Provider-free baseline is measured; full OpenAI evaluation and quality review remain pending |
 | Tracing/evaluation | Local evaluation report | LangSmith/Langfuse are optional and not configured |
 | Web source discovery | Tavily | Optional for research only; not a substitute for a reviewed corpus |
@@ -557,7 +557,7 @@ local/server environment configuration and deployment secrets.
 - [ ] 15-question evaluation report with retrieval scores and failure analysis.
 - [ ] Project documentation: corpus, prompts, iterations, learnings, limitations.
 - [ ] Demo recording of five minutes or less.
-- [ ] Separate deployment URL, checked without changing existing production.
+- [x] Separate deployment at https://insurance-evidence-explorer.vercel.app; health and one cited question checked without changing existing production.
 - [ ] No secrets, unsupported ratings, unverified claims, or sensitive profiles in
       public artifacts.
 

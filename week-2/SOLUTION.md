@@ -264,8 +264,8 @@ adapters → implement ports; API/UI → invoke application use cases.
 
 | Need | Proposed tool | Status / gate |
 |---|---|---|
-| Vector index | Pinecone | Owner says activated; verify index limits and credentials privately |
-| Embeddings + generation | One cohort model provider (Nebius or another activated option) | Not yet activated; select provider, check quotas and expiry before use |
+| Vector index | Pinecone | `insurance-evidence-week2` is populated with 11 chunks; deployed retrieval verified |
+| Embeddings + generation | OpenAI | Corpus embeddings and one deployed answer verified; full evaluation remains pending |
 | Retrieval/reranking | LangChain components plus an evaluated reranker | Choose after checking provider availability and retrieval needs |
 | Tracing/evaluation | LangSmith or Langfuse | Optional; verify activation and redact sensitive inputs |
 | Web source discovery | Tavily | Optional for research only; not a substitute for a reviewed corpus |
@@ -284,6 +284,6 @@ local/server environment configuration and deployment secrets.
 - [ ] 15-question evaluation report with retrieval scores and failure analysis.
 - [ ] Project documentation: corpus, prompts, iterations, learnings, limitations.
 - [ ] Demo recording of five minutes or less.
-- [ ] Separate deployment URL, checked without changing existing production.
+- [x] Separate deployment at https://insurance-evidence-explorer.vercel.app; health and one cited question checked without changing existing production.
 - [ ] No secrets, unsupported ratings, unverified claims, or sensitive profiles in
       public artifacts.
