@@ -44,11 +44,11 @@ class AnswerQuestion:
         draft = self._answer_generator.generate(normalized_question, evidence)
         retrieved_ids = {passage.chunk.chunk_id for passage in evidence}
         citations = tuple(dict.fromkeys(draft.citation_ids))
-        if (
-            not draft.answer.strip()
-            or not citations
-            or not set(citations).issubset(retrieved_ids)
-        ):
+        if not draft.answer.strip():
+            return _abstain("empty_answer", evidence)
+        if not citations:
+            return _abstain("missing_citations", evidence)
+        if not set(citations).issubset(retrieved_ids):
             return _abstain("invalid_citations", evidence)
 
         return AnswerResult(

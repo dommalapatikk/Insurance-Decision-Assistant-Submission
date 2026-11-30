@@ -60,11 +60,16 @@ class OpenAIAdapterTests(unittest.TestCase):
         with self.assertRaises(TransientProviderError):
             embedder.embed_documents(["text"])
 
-    def test_answer_generator_only_returns_model_citation_ids(self) -> None:
+    def test_answer_generator_maps_short_citation_labels_to_chunk_ids(self) -> None:
         def handler(request: httpx.Request) -> httpx.Response:
             payload = json.loads(request.content)
             self.assertEqual(payload["model"], "gpt-4o-mini")
             self.assertEqual(payload["max_completion_tokens"], 256)
+            prompt = json.loads(payload["messages"][1]["content"])
+            self.assertEqual(
+                prompt["evidence"][0]["citation_id"],
+                "E1",
+            )
             return httpx.Response(
                 200,
                 json={
@@ -74,7 +79,7 @@ class OpenAIAdapterTests(unittest.TestCase):
                                 "content": json.dumps(
                                     {
                                         "answer": "The deductible is paid first.",
-                                        "citation_ids": ["chunk-1"],
+                                        "citation_ids": ["E1"],
                                     }
                                 )
                             }

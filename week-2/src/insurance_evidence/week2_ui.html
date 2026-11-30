@@ -27,6 +27,13 @@
     <script>
       const button = document.querySelector("#ask");
       const error = document.querySelector("#error");
+      const abstentionTitles = {
+        no_evidence: "No supporting evidence found",
+        insufficient_evidence: "Retrieved evidence was too weak",
+        empty_answer: "No grounded answer was generated",
+        missing_citations: "The answer was missing verified citations",
+        invalid_citations: "The answer cited evidence that could not be verified"
+      };
       button.addEventListener("click", async () => {
         const question = document.querySelector("#question").value.trim();
         if (!question) return;
@@ -55,7 +62,9 @@
           const heading = document.createElement("h2");
           heading.textContent = payload.status === "answered"
             ? "Answer"
-            : "Could not find sufficient evidence";
+            : (Object.hasOwn(abstentionTitles, payload.reason)
+              ? abstentionTitles[payload.reason]
+              : "No grounded answer available");
           answer.append(heading);
           const answerText = document.createElement("p");
           answerText.textContent = payload.answer || payload.reason || "No grounded answer available.";

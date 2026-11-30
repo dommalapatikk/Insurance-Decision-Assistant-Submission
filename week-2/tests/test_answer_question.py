@@ -116,6 +116,30 @@ class AnswerQuestionTests(unittest.TestCase):
         self.assertEqual(result.reason, "invalid_citations")
         self.assertEqual(result.citation_ids, ())
 
+    def test_reports_empty_answer_separately_from_invalid_citations(self) -> None:
+        generator = FakeAnswerGenerator(AnswerDraft("", ("chunk-1",)))
+        result = AnswerQuestion(
+            retriever=FakeRetriever([passage()]),
+            answer_generator=generator,
+            minimum_score=0.5,
+            result_limit=5,
+        ).execute("Question")
+
+        self.assertEqual(result.status, AnswerStatus.ABSTAINED)
+        self.assertEqual(result.reason, "empty_answer")
+
+    def test_reports_missing_citations_separately_from_invalid_citations(self) -> None:
+        generator = FakeAnswerGenerator(AnswerDraft("A supported answer.", ()))
+        result = AnswerQuestion(
+            retriever=FakeRetriever([passage()]),
+            answer_generator=generator,
+            minimum_score=0.5,
+            result_limit=5,
+        ).execute("Question")
+
+        self.assertEqual(result.status, AnswerStatus.ABSTAINED)
+        self.assertEqual(result.reason, "missing_citations")
+
     def test_rejects_empty_question(self) -> None:
         with self.assertRaises(ValueError):
             AnswerQuestion(
