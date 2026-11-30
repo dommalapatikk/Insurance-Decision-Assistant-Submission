@@ -2,11 +2,11 @@
 
 **Combined Week 2 and Week 3 requirements and solution architecture**
 
-This document combines the Week 2 and Week 3 PRDs and solution designs. Week 2 is the planned RAG foundation; Week 3 evolves it into a stateful agent. By the user's latest decision, Week 2 is parked and Week 3 is the active implementation track. The Week 3 core is being developed behind typed ports so it can be tested before Week 2 retrieval and production comparison integrations are available. DDD and test-driven development apply to both. The project is separate from the existing Compare Insurance product, uses no n8n, and does not change the existing production deployment.
+This document combines the Week 2 and Week 3 PRDs and solution designs. Week 2 is the RAG foundation; Week 3 evolves it into a stateful agent. Week 3 is the active submission track so the user can meet its constraints and record the Loom demo. The Week 3 core is developed behind typed ports. DDD and test-driven development apply to both. The project is separate from the existing Compare Insurance product, uses no n8n, and does not change the existing production deployment.
 
 ## Current implementation status
 
-The Week 2 provider-neutral Python core has 23 passing unit tests covering domain metadata, fixed/semantic chunking, corpus build orchestration through ports, evidence-threshold abstention, retrieved-citation validation, and retrieval metrics. Live embeddings, Pinecone/model adapters, the comparison API adapter, API/UI, corpus ingestion, and the measured 15-question evaluation remain pending provider activation and source review. The Week 3 framework-independent application core and LangGraph state graph are implemented and tested; production adapters, API/UI, end-to-end evaluation, and deployment remain pending.
+The Week 2 core has 45 passing tests and includes an 11-summary official-source corpus, local BM25 retrieval, OpenAI adapters, SQLite local vector storage, Pinecone REST integration, and a FastAPI demo. Its provider-free smoke report records 11/11 HitRate@5 across 11 answerable questions; this small-corpus result is not a quality claim. No live OpenAI/Pinecone call or Pinecone index population has been verified. Week 3 has 24 passing tests covering its application workflow, LangGraph routing, API, and comparison adapter contracts. Live end-to-end integration, Week 2 retrieval in the Week 3 graph, the ten-scenario evaluation, browser UI, and deployment remain pending.
 
 ---
 
@@ -537,10 +537,10 @@ adapters → implement ports; API/UI → invoke application use cases.
 
 | Need | Proposed tool | Status / gate |
 |---|---|---|
-| Vector index | Pinecone | Owner says activated; verify index limits and credentials privately |
-| Embeddings + generation | One cohort model provider (Nebius or another activated option) | Not yet activated; select provider, check quotas and expiry before use |
-| Retrieval/reranking | LangChain components plus an evaluated reranker | Choose after checking provider availability and retrieval needs |
-| Tracing/evaluation | LangSmith or Langfuse | Optional; verify activation and redact sensitive inputs |
+| Vector index | Pinecone | Selected; adapter is implemented. Index host, namespace population, and live connection remain unverified |
+| Embeddings + generation | OpenAI | Selected; adapters are implemented. No live request has been run |
+| Retrieval/reranking | Local BM25 and lexical reranker; Pinecone for hosted retrieval | Provider-free baseline is measured; full OpenAI evaluation and quality review remain pending |
+| Tracing/evaluation | Local evaluation report | LangSmith/Langfuse are optional and not configured |
 | Web source discovery | Tavily | Optional for research only; not a substitute for a reviewed corpus |
 | Persistent memory | None | Not needed for Week 2 |
 

@@ -31,25 +31,21 @@ week-specific files remain as editable working drafts.
 
 ## Current status
 
-- Week 2 now has a runnable local FastAPI/UI and official-source smoke
-  pipeline. The frozen 15-question provider-free baseline is not yet
-  submission-ready: 4/15 correct, HitRate@5 0.0 for fixed and semantic chunks.
-- Week 2 has a tested, provider-neutral core for document chunking, corpus
-  embedding/index orchestration, evidence-threshold abstention, citation
-  validation, source metadata checks, and standard retrieval evaluation
-  metrics. The local core suite currently has 23 passing tests.
-- Week 3 now has a tested, framework-independent application core for required
-  input clarification, municipality ambiguity, read-only capability
-  orchestration, output validation, cited guidance, and bounded transient
-  retries. Its LangGraph adapter exposes validation, location resolution,
-  comparison, guidance retrieval, and review preparation as graph nodes.
-- Pinecone is the only cohort service confirmed as activated by the project
-  owner. Model, tracing, and optional search service access must be checked
-  before implementation.
+- **Week 3 is the active submission track.** Its typed application core,
+  LangGraph workflow, API, and comparison-service adapter have passing tests.
+- Week 2 includes a local RAG demo, authored source summaries, OpenAI
+  embeddings/generation adapters, SQLite for local vector storage, and a
+  Pinecone adapter for hosted vector storage.
+- The provider-free Week 2 smoke report measures 11/11 HitRate@5 on its 11
+  answerable questions. This small-corpus result is not a quality claim; the
+  OpenAI-backed evaluation and human answer/citation review remain pending.
+- `make check` passes 45 Week 2 tests and 24 Week 3 tests.
+- OpenAI/Pinecone adapters have not been verified against live credentials;
+  no Pinecone index has been populated by this code yet.
 - No insurer satisfaction score is approved for display. A score may be added
   only after its source, method, coverage, date, and reuse terms are validated.
-- No live API/UI or deployment is included yet; existing Compare Insurance
-  production remains unchanged.
+- The Week 3 end-to-end evaluation, browser UI, and separate deployment remain
+  outstanding. Existing Compare Insurance production remains unchanged.
 
 ## Product and safety boundaries
 
@@ -67,14 +63,12 @@ week-specific files remain as editable working drafts.
 
 - Domain-driven design with framework-independent domain logic, application
   use cases, ports, and infrastructure adapters.
-- Python with LangChain for document loading and retrieval.
-- Pinecone as the vector store, subject to the user's activated account.
+- Python and FastAPI for the local Week 2 API; SQLite for local vectors.
+- OpenAI embeddings/generation and Pinecone for the planned hosted Week 2 path.
 - LangGraph for Week 3 workflow state and control flow.
-- FastAPI for assignment-specific backend endpoints if the existing API cannot
-  safely expose the required read-only capabilities.
+- Read-only integration with the existing Compare Insurance API.
 - A separate web UI/deployment for the assignment V2.
-- One activated cohort model provider; LangSmith or Langfuse only if access is
-  confirmed and privacy-safe tracing is configured.
+- No n8n. Optional tracing remains disabled pending access and privacy review.
 - Test-driven development: write a failing test before implementing each
   behavior, then refactor with the test suite green.
 
@@ -93,6 +87,7 @@ make check-week-3
 make check
 ```
 
-Live location/comparison adapters, Week 2 retrieval integration, the API/UI,
-end-to-end evaluation, and deployment remain to be implemented and verified.
-Do not use mock or generated premium results as a production fallback.
+Live provider calls, Week 2 retrieval integration into the Week 3 graph,
+end-to-end evaluation, a browser UI, and deployment remain to be verified or
+completed. Do not use mock or generated premium results as a production
+fallback.

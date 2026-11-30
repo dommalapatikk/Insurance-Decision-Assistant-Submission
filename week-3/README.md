@@ -20,10 +20,10 @@ and tested before live services are connected.
 
 ## Not yet a submission
 
-Production location/comparison API adapters, Week 2 retrieval integration, a
-user-facing API/UI, the ten-scenario evaluation report, and separate
-deployment remain outstanding. No production service or Compare Insurance
-deployment is changed by the current core.
+Live end-to-end validation of the location/comparison adapters, Week 2
+retrieval integration, a user-facing browser UI, the ten-scenario evaluation
+report, and separate deployment remain outstanding. No production service or
+Compare Insurance deployment is changed by the current core.
 
 From the repository root, run:
 
