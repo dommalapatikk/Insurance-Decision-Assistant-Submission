@@ -48,7 +48,8 @@ The deployed question endpoint requires the demo access code in the
 `X-Demo-Access-Code` request header. The browser UI prompts for it and does not
 save it. This app-level gate protects OpenAI-backed requests but does not make
 the deployment URL private or impose a hard billing cap; share the code only
-with intended demo users.
+with intended demo users. Each generated answer is capped at 256 completion
+tokens to keep individual responses concise.
 
 Create a Pinecone dense index configured for **1536 dimensions** and **cosine**
 similarity. Add the same OpenAI and Pinecone settings to local `.env` only if

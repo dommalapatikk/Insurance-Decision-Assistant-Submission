@@ -171,6 +171,7 @@ class OpenAIAnswerGenerator:
             {
                 "model": self._model,
                 "temperature": 0,
+                "max_completion_tokens": 256,
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {

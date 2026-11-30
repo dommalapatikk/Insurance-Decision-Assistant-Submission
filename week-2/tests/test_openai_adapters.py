@@ -64,6 +64,7 @@ class OpenAIAdapterTests(unittest.TestCase):
         def handler(request: httpx.Request) -> httpx.Response:
             payload = json.loads(request.content)
             self.assertEqual(payload["model"], "gpt-4o-mini")
+            self.assertEqual(payload["max_completion_tokens"], 256)
             return httpx.Response(
                 200,
                 json={

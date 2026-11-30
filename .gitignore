@@ -14,3 +14,4 @@ build/
 # Source documents remain local until their reuse terms are reviewed.
 week-2/data/raw/
 week-2/.data/
+.vercel
