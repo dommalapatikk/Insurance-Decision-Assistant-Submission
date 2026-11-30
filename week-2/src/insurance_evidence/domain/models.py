@@ -105,6 +105,7 @@ class AnswerDraft:
 class AnswerStatus(StrEnum):
     ANSWERED = "answered"
     ABSTAINED = "abstained"
+    CONVERSATIONAL = "conversational"
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,16 @@ class AnswerResult:
         if self.status is AnswerStatus.ANSWERED:
             if not self.answer or not self.citation_ids or self.reason is not None:
                 raise ValueError("answered results require an answer and citations")
+        elif self.status is AnswerStatus.CONVERSATIONAL:
+            if (
+                not self.answer
+                or self.citation_ids
+                or self.reason is not None
+                or self.evidence
+            ):
+                raise ValueError(
+                    "conversational results require an uncited answer without evidence"
+                )
         elif self.answer is not None or self.citation_ids or not self.reason:
             raise ValueError("abstained results require a reason and no answer")
 

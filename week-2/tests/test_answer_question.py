@@ -55,6 +55,24 @@ class FakeAnswerGenerator:
 
 
 class AnswerQuestionTests(unittest.TestCase):
+    def test_greeting_gets_a_local_reply_without_retrieval_or_model_calls(self) -> None:
+        retriever = FakeRetriever([])
+        generator = FakeAnswerGenerator(AnswerDraft("", ()))
+
+        result = AnswerQuestion(
+            retriever=retriever,
+            answer_generator=generator,
+            minimum_score=0.5,
+            result_limit=5,
+        ).execute("Hi there!!!")
+
+        self.assertEqual(result.status, AnswerStatus.CONVERSATIONAL)
+        self.assertIn("Swiss compulsory basic health insurance", result.answer)
+        self.assertEqual(result.citation_ids, ())
+        self.assertEqual(result.evidence, ())
+        self.assertEqual(retriever.calls, 0)
+        self.assertEqual(generator.calls, 0)
+
     def test_generates_answer_with_valid_retrieved_citation(self) -> None:
         retriever = FakeRetriever([passage()])
         generator = FakeAnswerGenerator(

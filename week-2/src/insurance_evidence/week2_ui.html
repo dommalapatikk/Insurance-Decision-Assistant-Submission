@@ -60,11 +60,15 @@
           answer.hidden = false;
           answer.className = payload.status === "abstained" ? "abstain" : "";
           const heading = document.createElement("h2");
-          heading.textContent = payload.status === "answered"
-            ? "Answer"
-            : (Object.hasOwn(abstentionTitles, payload.reason)
+          if (payload.status === "answered") {
+            heading.textContent = "Answer";
+          } else if (payload.status === "conversational") {
+            heading.textContent = "Hello!";
+          } else {
+            heading.textContent = Object.hasOwn(abstentionTitles, payload.reason)
               ? abstentionTitles[payload.reason]
-              : "No grounded answer available");
+              : "No grounded answer available";
+          }
           answer.append(heading);
           const answerText = document.createElement("p");
           answerText.textContent = payload.answer || payload.reason || "No grounded answer available.";

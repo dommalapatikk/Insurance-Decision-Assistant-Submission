@@ -17,6 +17,9 @@ contains:
 - a 15-question frozen evaluation set;
 - a FastAPI endpoint and browser UI for grounded questions and abstention.
 
+Simple greetings receive a local reply without using OpenAI. Insurance
+questions still require retrieved evidence and verified citations.
+
 ## Local development
 
 Without `WEEK2_VECTOR_BACKEND` set to a hosted provider, the local app uses the

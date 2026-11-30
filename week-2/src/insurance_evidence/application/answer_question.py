@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 
 from insurance_evidence.application.ports import AnswerGenerator, EvidenceRetriever
@@ -8,6 +9,18 @@ from insurance_evidence.domain.models import (
     AnswerStatus,
     RetrievedPassage,
 )
+
+_GREETINGS = {
+    "good afternoon",
+    "good evening",
+    "good morning",
+    "hello",
+    "hello there",
+    "hey",
+    "hey there",
+    "hi",
+    "hi there",
+}
 
 
 class AnswerQuestion:
@@ -32,6 +45,16 @@ class AnswerQuestion:
         normalized_question = question.strip()
         if not normalized_question:
             raise ValueError("question must not be empty")
+        if _is_greeting(normalized_question):
+            return AnswerResult(
+                status=AnswerStatus.CONVERSATIONAL,
+                answer=(
+                    "Hi! I can answer questions about Swiss compulsory basic "
+                    "health insurance and cite official sources. Ask me about "
+                    "premiums, deductibles, insurance models, or switching insurers."
+                ),
+                citation_ids=(),
+            )
 
         evidence = self._retriever.retrieve(
             normalized_question, self._result_limit
@@ -61,6 +84,11 @@ class AnswerQuestion:
                 if passage.chunk.chunk_id in citations
             ),
         )
+
+
+def _is_greeting(question: str) -> bool:
+    normalized = re.sub(r"[^\w\s]", "", question.casefold())
+    return " ".join(normalized.split()) in _GREETINGS
 
 
 def _abstain(
